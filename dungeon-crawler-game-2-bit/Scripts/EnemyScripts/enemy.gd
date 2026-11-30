@@ -11,7 +11,7 @@ class_name Enemy
 @onready var vision_ray: RayCast2D = $VisionRay
 @onready var move_ray: RayCast2D = $MoveRay
 @export var ground_layer: TileMapLayer
-
+@export var path_finder: Node
 
 var home_position: Vector2
 var target_position: Vector2
