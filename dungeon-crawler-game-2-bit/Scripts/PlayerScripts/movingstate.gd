@@ -16,13 +16,13 @@ func physics_update(delta: float) -> void:
 	
 	#updateras av StateMachine
 	
+	if GameManager.current_mode == GameManager.GameMode.EXPLORATION:
+		# 1. Check if player pressed a new direction
+		var new_direction = player.get_just_pressed_direction()
 
-	# 1. Check if player pressed a new direction
-	var new_direction = player.get_just_pressed_direction()
-
-	if new_direction != Vector2.ZERO:
-		player.queued_direction = new_direction
-
+		if new_direction != Vector2.ZERO:
+			player.queued_direction = new_direction
+		
 
 	# 2. Move towards the target tile
 	player.position = player.position.move_toward(player.target_position,player.move_speed * player.tile_size * delta)
@@ -35,11 +35,13 @@ func physics_update(delta: float) -> void:
 		player.position = player.target_position
 	
 		if GameManager.current_mode == GameManager.GameMode.COMBAT:
-			
+			player.queued_direction = Vector2.ZERO
 			player.current_direction = Vector2.ZERO
+			
 			state_machine.transition_to("IdleState")			
 			player.turn_manager.spend_action_point(1)
-		else:
+		
+		elif GameManager.current_mode==GameManager.GameMode.EXPLORATION:
 			# 4. Determine the next direction
 			var next_direction = player.queued_direction
 			player.queued_direction = Vector2.ZERO

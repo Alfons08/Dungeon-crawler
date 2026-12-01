@@ -6,9 +6,6 @@ func enter() -> void:
 
 func physics_update(_delta: float) -> void:
 	
-	
-	
-	
 	# Get player movement input
 	var direction: Vector2
 

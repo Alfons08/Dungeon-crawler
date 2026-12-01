@@ -52,7 +52,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hghv2"]
-size = Vector2(12, 12)
+size = Vector2(10, 10)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=837729429 groups=["enemies"]]
 position = Vector2(6, 6)

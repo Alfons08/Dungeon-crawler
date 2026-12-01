@@ -31,8 +31,11 @@ func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state.physics_update(delta)
 		
+func take_turn()->void:
+	
+	if current_state:
+		await current_state.take_turn()
 		
-
 func transition_to(state_name: String) -> void:
 
 	var next_state = get_node_or_null(state_name) as EnemyState

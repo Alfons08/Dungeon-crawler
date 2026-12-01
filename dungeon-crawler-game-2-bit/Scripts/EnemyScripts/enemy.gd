@@ -2,16 +2,21 @@ extends CharacterBody2D
 
 class_name Enemy
 
+signal movement_finished
+
+
 @export var tile_size: int = 12
 @export var move_speed: float = 8.0
 @export var vision_range: float = 120.0
-
-
+@export var action_points: int = 1
 
 @onready var vision_ray: RayCast2D = $VisionRay
+@onready var state_machine :EnemyStateMachine = $EnemyStateMachine
 @onready var move_ray: RayCast2D = $MoveRay
 @export var ground_layer: TileMapLayer
-@export var path_finder: Node
+@export var path_finder: WorldPathFinder
+#@onready var turn_manager: TurnManager
+
 
 var home_position: Vector2
 var target_position: Vector2
@@ -47,6 +52,7 @@ func can_move(direction:Vector2)->bool:
 	return true
 
 func start_move(direction:Vector2)->void:
+	
 	if is_moving or direction == Vector2.ZERO:
 		return
 	if not can_move(direction):
@@ -62,6 +68,7 @@ func update_movement(delta:float)->bool:
 	if global_position.distance_to(target_position) < 0.1:
 		global_position = target_position
 		is_moving = false
+		movement_finished.emit()
 		return true
 	return false
 		
@@ -84,8 +91,6 @@ func get_random_direction()->Vector2:
 		return Vector2.ZERO
 		
 	return available_directions.pick_random()
-		
-		
 			
 
 func can_see_player() -> bool:
@@ -120,3 +125,9 @@ func has_ground_tile(world_position:Vector2)->bool:
 	if ground_layer.get_cell_source_id(cell) == -1:
 		return false
 	return true
+
+func take_turn()->void:
+	if state_machine == null:
+		push_error("enemystatemachine refrence not found")
+		return
+	await state_machine.take_turn()

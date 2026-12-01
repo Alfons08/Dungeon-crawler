@@ -8,9 +8,6 @@
 [ext_resource type="Script" uid="uid://bxo2qas4dsujo" path="res://Scripts/PlayerScripts/movingstate.gd" id="4_3smsa"]
 [ext_resource type="Script" uid="uid://bol6l617xeycs" path="res://Scripts/PlayerScripts/targetingState.gd" id="6_8erm5"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjs7a"]
-size = Vector2(12, 12)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_v0iea"]
 atlas = ExtResource("1_v0iea")
 region = Rect2(1353, 1, 12, 12)
@@ -94,6 +91,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjs7a"]
+size = Vector2(10, 10)
+
 [node name="Player" type="CharacterBody2D" unique_id=710603248 groups=["player"]]
 position = Vector2(6, 6)
 collision_layer = 2
@@ -101,15 +101,15 @@ collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=699870551]
-shape = SubResource("RectangleShape2D_kjs7a")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1021097864]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_f60y1")
 animation = &"default_walk"
 frame = 4
 frame_progress = 0.89325535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=699870551]
+shape = SubResource("RectangleShape2D_kjs7a")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=277659832]
 target_position = Vector2(0, 0)

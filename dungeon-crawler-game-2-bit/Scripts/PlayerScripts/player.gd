@@ -82,19 +82,40 @@ func is_action_held() -> bool:
 	return false
 
 
-func can_move_in(direction: Vector2) -> bool:
 
+func can_move_in(direction: Vector2) -> bool:
+	if direction == Vector2.ZERO:
+		return false
+	
+	var motion = direction*tile_size
+	var collision = test_move(global_transform,motion)
+	
+	if collision:
+		print("movement blocked")
+		return false
+	
+	"""
 	ray_cast.target_position = direction * tile_size
 	ray_cast.force_raycast_update()
+	
 	if ray_cast.is_colliding():
 		return false
 	else:
 		return true
+	"""
+	return true
 	
 		
 
 func start_move(direction: Vector2) -> void:
-
+	#check if player can move in this direction
+	
+	if direction == Vector2.ZERO:
+		return
+	
+	if not can_move_in(direction):
+		return
+	
 	current_direction = direction
 	target_position = position + direction * tile_size
 	
