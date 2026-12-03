@@ -119,6 +119,10 @@ func can_see_player() -> bool:
 	
 func has_ground_tile(world_position:Vector2)->bool:
 	
+	if ground_layer == null:
+		push_error("enemy has no ground layer refrence")
+		return false
+	
 	var local_position = ground_layer.to_local(world_position)
 	var cell = ground_layer.local_to_map(local_position)
 	

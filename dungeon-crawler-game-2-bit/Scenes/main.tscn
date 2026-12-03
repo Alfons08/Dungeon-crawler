@@ -17,6 +17,7 @@
 
 [node name="TurnManager" type="Node" parent="GameThing" unique_id=1701453239]
 script = ExtResource("2_jjvhh")
+max_action_points = 1
 
 [node name="EnemyManager" type="Node" parent="GameThing" unique_id=1679671392 node_paths=PackedStringArray("turn_manager")]
 script = ExtResource("3_jjvhh")
@@ -25,7 +26,7 @@ turn_manager = NodePath("../TurnManager")
 [node name="CombatManager" type="Node" parent="GameThing" unique_id=902485327]
 
 [node name="Player" parent="." unique_id=710603248 node_paths=PackedStringArray("turn_manager") instance=ExtResource("2_8gbba")]
-position = Vector2(23, 7)
+position = Vector2(18, 18)
 turn_manager = NodePath("../GameThing/TurnManager")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=41922841]

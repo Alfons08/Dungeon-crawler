@@ -38,9 +38,11 @@ func physics_update(delta: float) -> void:
 			player.queued_direction = Vector2.ZERO
 			player.current_direction = Vector2.ZERO
 			
-			state_machine.transition_to("IdleState")			
 			player.turn_manager.spend_action_point(1)
-		
+			
+			state_machine.transition_to("IdleState")			
+			
+			
 		elif GameManager.current_mode==GameManager.GameMode.EXPLORATION:
 			# 4. Determine the next direction
 			var next_direction = player.queued_direction
@@ -61,11 +63,10 @@ func physics_update(delta: float) -> void:
 				if player.can_move_in(player.current_direction):
 					player.start_move(player.current_direction)
 					return
-
 			# 6. Otherwise, stop and return to Idle
 			player.current_direction = Vector2.ZERO
 			state_machine.transition_to("IdleState")
-	
+		
 	
 
 func exit() -> void:

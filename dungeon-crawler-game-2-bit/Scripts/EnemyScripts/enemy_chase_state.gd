@@ -55,7 +55,7 @@ func take_turn()->void:
  	
 	#check if movement is possible
 	if not enemy.can_move(direction):
-		print("something blccked enemy")
+		print("something blocked enemy")
 		return
 	
 	#start movement

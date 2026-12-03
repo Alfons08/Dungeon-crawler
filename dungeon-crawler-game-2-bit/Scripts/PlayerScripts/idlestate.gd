@@ -5,19 +5,17 @@ func enter() -> void:
 
 
 func physics_update(_delta: float) -> void:
-	
-	# Get player movement input
 	var direction: Vector2
-
 
 	if GameManager.current_mode == GameManager.GameMode.COMBAT:
 		#check if player can perform action
 		if not player.turn_manager.can_perform_action(1):
 				return
+		# Get player movement input
 		direction = player.get_just_pressed_direction()
 	else:
+		# Get player movement input
 		direction = player.get_held_direction()
-	
 	
 	
 	if direction == Vector2.ZERO:

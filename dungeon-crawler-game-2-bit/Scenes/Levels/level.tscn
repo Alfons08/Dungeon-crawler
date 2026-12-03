@@ -10405,9 +10405,6 @@ physics_quadrant_size = 12
 
 [node name="Enemy" parent="Enemies" unique_id=837729429 node_paths=PackedStringArray("ground_layer", "path_finder") instance=ExtResource("2_7x7pb")]
 position = Vector2(186, 9)
-tile_size = null
-move_speed = null
-vision_range = null
 ground_layer = NodePath("../../Map/Ground")
 path_finder = NodePath("../../WorldPathFinder")
 

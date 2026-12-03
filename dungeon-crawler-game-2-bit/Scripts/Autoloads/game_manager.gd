@@ -18,7 +18,7 @@ func start_combat() -> void:
 
 	if current_mode == GameMode.COMBAT:
 		return
-
+	print("Started combat")
 	current_mode = GameMode.COMBAT
 	game_mode_changed.emit(current_mode)
 

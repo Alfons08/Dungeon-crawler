@@ -7,13 +7,14 @@ signal player_turn_ended
 signal action_points_changed(amount: int)
 signal enemy_turn_started
 
-@export var max_action_points:int = 1
+@export var max_action_points:int = 2
 
 var action_points:int = 0
 var is_player_turn:bool = false
 
+
+
 func _ready() -> void:
-	enemy_turn_started.connect(_on_enemy_turn_started)
 	
 	
 	call_deferred("start_player_turn")
@@ -29,9 +30,10 @@ func start_player_turn()->void:
 	
 	player_turn_started.emit()
 	action_points_changed.emit(max_action_points)
-	
+
+
 func can_perform_action(cost:int)->bool:
-	if is_player_turn and action_points >= cost and cost > 0:
+	if is_player_turn and action_points >= cost and cost > 0: 
 		return true
 	return false
 	
@@ -55,6 +57,7 @@ func end_player_turn()->void:
 	player_turn_ended.emit()
 	enemy_turn_started.emit()
 	
+	
 func finish_enemy_turn()->void:
 	
 	if is_player_turn:
@@ -67,7 +70,3 @@ func finish_enemy_turn()->void:
 #-----------testkod-----------------
 
 # TEMPORARY TEST CODE
-
-func _on_enemy_turn_started() -> void:
-
-	finish_enemy_turn()
