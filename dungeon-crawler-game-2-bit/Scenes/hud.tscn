@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dqvbcmheykjfr"]
+
+[ext_resource type="StyleBox" uid="uid://ci6ojkdw4e5en" path="res://Styles/generic_ui_see_through.tres" id="1_e0onf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gfia"]
+bg_color = Color(0.23707187, 0.23185053, 0.23961082, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+
+[node name="HUD" type="CanvasLayer" unique_id=73459711]
+
+[node name="Control" type="Control" parent="." unique_id=1191227442]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="StatusPanel" type="PanelContainer" parent="Control" unique_id=2142619983]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 1
+offset_right = 420.0
+offset_bottom = 120.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3gfia")
+
+[node name="StatusVbox" type="VBoxContainer" parent="Control/StatusPanel" unique_id=1088201004]
+custom_minimum_size = Vector2(320, 120)
+layout_mode = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="Control/StatusPanel/StatusVbox" unique_id=933787388]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HPLabel" type="Label" parent="Control/StatusPanel/StatusVbox/HealthRow" unique_id=790171656]
+layout_mode = 2
+tooltip_text = "Health is a meassure of the damage you can take."
+mouse_filter = 0
+text = "Health:"
+
+[node name="HPBar" type="ProgressBar" parent="Control/StatusPanel/StatusVbox/HealthRow" unique_id=165900095]
+modulate = Color(1, 0.019607844, 0, 1)
+custom_minimum_size = Vector2(180, 20)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="HPvalue" type="Label" parent="Control/StatusPanel/StatusVbox/HealthRow" unique_id=1190818650]
+layout_mode = 2
+
+[node name="EnergyRow" type="HBoxContainer" parent="Control/StatusPanel/StatusVbox" unique_id=1000514223]
+layout_mode = 2
+
+[node name="EnergyLabel" type="Label" parent="Control/StatusPanel/StatusVbox/EnergyRow" unique_id=2083492244]
+layout_mode = 2
+tooltip_text = "Energy is a meassure of your stamina. Abilities will consume energy. Energy is recovered by standing still, clearing a level and by drinking potions. "
+mouse_filter = 0
+text = "Energy:"
+
+[node name="EnergyBar" type="ProgressBar" parent="Control/StatusPanel/StatusVbox/EnergyRow" unique_id=777871926]
+modulate = Color(0, 0.4558258, 1.010103, 1)
+custom_minimum_size = Vector2(180, 20)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="Energyvalue" type="Label" parent="Control/StatusPanel/StatusVbox/EnergyRow" unique_id=1407464062]
+layout_mode = 2
+
+[node name="ActionPointRow" type="HBoxContainer" parent="Control/StatusPanel/StatusVbox" unique_id=1009517605]
+layout_mode = 2
+
+[node name="APLabel" type="Label" parent="Control/StatusPanel/StatusVbox/ActionPointRow" unique_id=1521539669]
+layout_mode = 2
+text = "Ap:"
+
+[node name="APvalue" type="Label" parent="Control/StatusPanel/StatusVbox/ActionPointRow" unique_id=835937403]
+layout_mode = 2
+text = "Generic Amount"
+
+[node name="AbilityPanel" type="PanelContainer" parent="Control" unique_id=1652021438]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("1_e0onf")
+
+[node name="StatusVbox" type="VBoxContainer" parent="Control/AbilityPanel" unique_id=37989361]
+layout_mode = 2

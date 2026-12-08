@@ -127,7 +127,7 @@ func has_ground_tile(world_position:Vector2)->bool:
 	var cell = ground_layer.local_to_map(local_position)
 	
 	if ground_layer.get_cell_source_id(cell) == -1:
-		return false
+			return false
 	return true
 
 func take_turn()->void:

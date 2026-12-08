@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://cai37h30ylth4" path="res://Scenes/player.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://d3bi5r04epr0h" path="res://Scripts/turn_manager.gd" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://cm1rgegdj4x50" path="res://Scripts/enemy_manager.gd" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dqvbcmheykjfr" path="res://Scenes/hud.tscn" id="5_kry3j"]
+
+[sub_resource type="Environment" id="Environment_kry3j"]
+tonemap_mode = 4
+tonemap_exposure = 2.46
 
 [node name="Main" type="Node2D" unique_id=316402161]
 
@@ -29,4 +34,7 @@ turn_manager = NodePath("../TurnManager")
 position = Vector2(18, 18)
 turn_manager = NodePath("../GameThing/TurnManager")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=41922841]
+[node name="HUD" parent="." unique_id=73459711 instance=ExtResource("5_kry3j")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1620106423]
+environment = SubResource("Environment_kry3j")

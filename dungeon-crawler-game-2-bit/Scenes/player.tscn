@@ -94,6 +94,16 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjs7a"]
 size = Vector2(12, 12)
 
+[sub_resource type="Gradient" id="Gradient_3smsa"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yjxcc"]
+gradient = SubResource("Gradient_3smsa")
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=710603248 groups=["player"]]
 position = Vector2(6, 6)
 collision_layer = 2
@@ -117,6 +127,14 @@ collision_mask = 5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1190983530]
 zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=432499599]
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_yjxcc")
 
 [node name="PlayerStateMachine" type="Node2D" parent="." unique_id=1754557574]
 script = ExtResource("3_3smsa")
