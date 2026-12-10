@@ -13,8 +13,10 @@ signal movement_finished
 @onready var vision_ray: RayCast2D = $VisionRay
 @onready var state_machine :EnemyStateMachine = $EnemyStateMachine
 @onready var move_ray: RayCast2D = $MoveRay
+@onready var stats: Stats = $Stats
 @export var ground_layer: TileMapLayer
 @export var path_finder: WorldPathFinder
+
 #@onready var turn_manager: TurnManager
 
 
@@ -26,6 +28,7 @@ var roam_radius: int = 5
 
 func _ready() -> void:
 	add_to_group("enemies")
+	stats.died.connect(_on_died)
 	var half_tile = Vector2(tile_size,tile_size)/2
 	#removes half a tile from the position
 	var adjusted_position = global_position-half_tile
@@ -129,6 +132,13 @@ func has_ground_tile(world_position:Vector2)->bool:
 	if ground_layer.get_cell_source_id(cell) == -1:
 			return false
 	return true
+
+func _on_died()->void:
+	print("enemy died")
+	queue_free()
+
+func take_damage(amount:int)->void:
+	stats.take_damage(amount)
 
 func take_turn()->void:
 	if state_machine == null:

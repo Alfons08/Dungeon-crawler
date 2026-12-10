@@ -12,6 +12,8 @@ class_name Player
 var target_position: Vector2 = Vector2.ZERO
 var current_direction: Vector2 = Vector2.ZERO
 var queued_direction: Vector2 = Vector2.ZERO
+var facing_direction: Vector2 = Vector2.LEFT
+var facing_right: bool = true
 
 
 
@@ -42,8 +44,15 @@ func _on_player_turn_ended()->void:
 	
 
 	
+func flip_direction(direction:Vector2)->void:	
 	
-	
+	if direction == Vector2.LEFT and facing_right:
+		animated_sprite_2d.flip_h = true
+		facing_right = false
+	elif direction == Vector2.RIGHT and not facing_right:
+		animated_sprite_2d.flip_h = false
+		facing_right = true
+		
 	
 func get_just_pressed_direction() -> Vector2:
 	#funktion som kikar ifall en ny riktning har angivits
@@ -82,7 +91,6 @@ func is_action_held() -> bool:
 	return false
 
 
-
 func can_move_in(direction: Vector2) -> bool:
 	if direction == Vector2.ZERO:
 		return false
@@ -104,7 +112,7 @@ func can_move_in(direction: Vector2) -> bool:
 	"""
 	
 	return true
-	
+
 
 
 func start_move(direction: Vector2) -> void:
@@ -113,10 +121,50 @@ func start_move(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
 		return
 	
+	flip_direction(direction)
+	
 	if not can_move_in(direction):
 		return
 	
 	current_direction = direction
-	target_position = position + direction * tile_size
 	
+	
+	target_position = position + direction * tile_size
+
+
+func get_enemy_in_front() -> Enemy:
+	#denna fungerar men tar inte i åtanke flera motståndare 
+	#som kan stå bakom varandra och speciella abilities
+	
+	var target_position = global_position + facing_direction * tile_size
+	var enemies =  get_tree().get_nodes_in_group("enemies")
+	
+	for enemy in enemies:
+		
+		if enemy.global_position.distance_to(target_position) <= 1.0:
+			return enemy
+	return null
+	
+
+func perform_basic_attack(amount:int)->void:
+	#only attack during combat
+	if GameManager.current_mode == GameManager.GameMode.EXPLORATION:
+		return
+	
+	#check available action points
+	if not turn_manager.can_perform_action(1):
+		return
+	
+	var target = get_enemy_in_front()
+	
+	if target == null:
+		print("no target found")
+		return
+		
+	#deal damage
+	target.take_damage(amount)
+	# shake player
+	
+	# spend action point
+	turn_manager.spend_action_point(1)
 	

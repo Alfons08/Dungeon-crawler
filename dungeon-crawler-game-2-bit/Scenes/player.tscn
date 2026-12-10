@@ -110,6 +110,8 @@ collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_cvnsp")
+tile_size = null
+move_speed = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1021097864]
 texture_filter = 1
@@ -135,6 +137,8 @@ drag_vertical_enabled = true
 energy = 2.0
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_yjxcc")
+
+[node name="Stats" type="Node" parent="." unique_id=2072069937]
 
 [node name="PlayerStateMachine" type="Node2D" parent="." unique_id=1754557574]
 script = ExtResource("3_3smsa")

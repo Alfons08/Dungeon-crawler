@@ -10,6 +10,10 @@ border_width_right = 2
 border_width_bottom = 2
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjfho"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0onf"]
+
 [node name="HUD" type="CanvasLayer" unique_id=73459711]
 
 [node name="Control" type="Control" parent="." unique_id=1191227442]
@@ -40,13 +44,16 @@ size_flags_vertical = 0
 layout_mode = 2
 tooltip_text = "Health is a meassure of the damage you can take."
 mouse_filter = 0
+theme_type_variation = &"TooltipLabel"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjfho")
 text = "Health:"
 
 [node name="HPBar" type="ProgressBar" parent="Control/StatusPanel/StatusVbox/HealthRow" unique_id=165900095]
 modulate = Color(1, 0.019607844, 0, 1)
 custom_minimum_size = Vector2(180, 20)
 layout_mode = 2
-value = 50.0
+value = 100.0
 show_percentage = false
 
 [node name="HPvalue" type="Label" parent="Control/StatusPanel/StatusVbox/HealthRow" unique_id=1190818650]
@@ -59,13 +66,16 @@ layout_mode = 2
 layout_mode = 2
 tooltip_text = "Energy is a meassure of your stamina. Abilities will consume energy. Energy is recovered by standing still, clearing a level and by drinking potions. "
 mouse_filter = 0
+theme_type_variation = &"TooltipLabel"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_e0onf")
 text = "Energy:"
 
 [node name="EnergyBar" type="ProgressBar" parent="Control/StatusPanel/StatusVbox/EnergyRow" unique_id=777871926]
 modulate = Color(0, 0.4558258, 1.010103, 1)
 custom_minimum_size = Vector2(180, 20)
 layout_mode = 2
-value = 50.0
+value = 100.0
 show_percentage = false
 
 [node name="Energyvalue" type="Label" parent="Control/StatusPanel/StatusVbox/EnergyRow" unique_id=1407464062]
