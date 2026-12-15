@@ -67,6 +67,3 @@ func finish_enemy_turn()->void:
 	
 	
 	
-#-----------testkod-----------------
-
-# TEMPORARY TEST CODE

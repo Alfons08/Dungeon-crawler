@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqvbcmheykjfr"]
 
 [ext_resource type="StyleBox" uid="uid://ci6ojkdw4e5en" path="res://Styles/generic_ui_see_through.tres" id="1_e0onf"]
+[ext_resource type="Script" uid="uid://cint844stgq7p" path="res://Scripts/hud.gd" id="1_fccik"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gfia"]
 bg_color = Color(0.23707187, 0.23185053, 0.23961082, 1)
@@ -15,6 +16,7 @@ border_blend = true
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0onf"]
 
 [node name="HUD" type="CanvasLayer" unique_id=73459711]
+script = ExtResource("1_fccik")
 
 [node name="Control" type="Control" parent="." unique_id=1191227442]
 layout_mode = 3

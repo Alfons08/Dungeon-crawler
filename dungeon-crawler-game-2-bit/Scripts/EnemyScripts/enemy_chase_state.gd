@@ -35,7 +35,7 @@ func take_turn()->void:
 	var distance = abs(player.global_position-enemy.global_position)
 	
 	if distance.x + distance.y <= enemy.tile_size:
-		print("player is within attack range")
+		enemy.attack_player(player)
 		return
 	
 	#calculate new path
@@ -45,6 +45,7 @@ func take_turn()->void:
 		print("path not found to player")
 		return
 	#get next position
+	
 	#n is there to be changed if i change the amount of moves an enemy can make.
 	var n = enemy.action_points
 	var next_position = path[n]

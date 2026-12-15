@@ -9,6 +9,7 @@ signal movement_finished
 @export var move_speed: float = 8.0
 @export var vision_range: float = 120.0
 @export var action_points: int = 1
+@export var enemy_attack_damage: int = 5
 
 @onready var vision_ray: RayCast2D = $VisionRay
 @onready var state_machine :EnemyStateMachine = $EnemyStateMachine
@@ -145,3 +146,17 @@ func take_turn()->void:
 		push_error("enemystatemachine refrence not found")
 		return
 	await state_machine.take_turn()
+
+
+func attack_player(target: Player)->void:
+	#only attack during combat
+	if GameManager.current_mode == GameManager.GameMode.EXPLORATION:
+		return
+	if not is_instance_valid(target):
+		return
+	
+	#deal damage
+	target.take_damage(enemy_attack_damage)
+	#play animation
+	return
+	

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ysy8iu63s8xa" path="res://Resources/urizen_onebit_tileset__v2d0.png" id="1_v0iea"]
 [ext_resource type="Script" uid="uid://cnijhf3nt5d20" path="res://Scripts/PlayerScripts/player_state_machine.gd" id="3_3smsa"]
 [ext_resource type="Script" uid="uid://c7ob4hoir52qv" path="res://Scripts/PlayerScripts/attackingstate.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://bdf1boao20rme" path="res://Scripts/PlayerScripts/stats.gd" id="3_8erm5"]
 [ext_resource type="Script" uid="uid://cpb804dv7s2jx" path="res://Scripts/PlayerScripts/idlestate.gd" id="3_x3wgy"]
 [ext_resource type="Script" uid="uid://bxo2qas4dsujo" path="res://Scripts/PlayerScripts/movingstate.gd" id="4_3smsa"]
 [ext_resource type="Script" uid="uid://bol6l617xeycs" path="res://Scripts/PlayerScripts/targetingState.gd" id="6_8erm5"]
@@ -110,8 +111,7 @@ collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_cvnsp")
-tile_size = null
-move_speed = null
+basic_attack_damage = 8
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1021097864]
 texture_filter = 1
@@ -139,6 +139,8 @@ shadow_enabled = true
 texture = SubResource("GradientTexture2D_yjxcc")
 
 [node name="Stats" type="Node" parent="." unique_id=2072069937]
+script = ExtResource("3_8erm5")
+max_health = 40
 
 [node name="PlayerStateMachine" type="Node2D" parent="." unique_id=1754557574]
 script = ExtResource("3_3smsa")

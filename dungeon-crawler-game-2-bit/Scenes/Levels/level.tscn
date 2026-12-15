@@ -10409,7 +10409,7 @@ ground_layer = NodePath("../../Map/Ground")
 path_finder = NodePath("../../WorldPathFinder")
 
 [node name="Enemy2" parent="Enemies" unique_id=1170280208 node_paths=PackedStringArray("ground_layer", "path_finder") instance=ExtResource("2_7x7pb")]
-position = Vector2(139, 16)
+position = Vector2(8, -16)
 ground_layer = NodePath("../../Map/Ground")
 path_finder = NodePath("../../WorldPathFinder")
 

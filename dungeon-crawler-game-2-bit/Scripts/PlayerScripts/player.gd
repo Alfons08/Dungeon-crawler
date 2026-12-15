@@ -3,17 +3,19 @@ class_name Player
 
 @export var tile_size: int = 12
 @export var move_speed: float = 8.0
+@export var basic_attack_damage = 10
 
 
 @export var turn_manager: TurnManager 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast: RayCast2D = $RayCast2D
+@onready var stats: Node = $Stats
+
 
 var target_position: Vector2 = Vector2.ZERO
 var current_direction: Vector2 = Vector2.ZERO
 var queued_direction: Vector2 = Vector2.ZERO
-var facing_direction: Vector2 = Vector2.LEFT
-var facing_right: bool = true
+var facing_direction: Vector2 = Vector2.ZERO
 
 
 
@@ -32,7 +34,7 @@ func _ready() -> void:
 	target_position = position
 	turn_manager.player_turn_started.connect(_on_player_turn_started)
 	turn_manager.player_turn_ended.connect(_on_player_turn_ended)
-	
+	stats.player_died.connect(_player_died)
 	
 	
 func _on_player_turn_started()->void:
@@ -41,17 +43,28 @@ func _on_player_turn_started()->void:
 
 func _on_player_turn_ended()->void:
 	pass
+
+func _on_health_changed()->void:
+	pass
+
+
+func _player_died()->void:
+	print("player died")
+	queue_free()
 	
+
 
 	
 func flip_direction(direction:Vector2)->void:	
 	
-	if direction == Vector2.LEFT and facing_right:
+	if direction == Vector2.ZERO:
+		return
+	if direction == Vector2.LEFT:
 		animated_sprite_2d.flip_h = true
-		facing_right = false
-	elif direction == Vector2.RIGHT and not facing_right:
+		
+	
+	elif direction == Vector2.RIGHT:
 		animated_sprite_2d.flip_h = false
-		facing_right = true
 		
 	
 func get_just_pressed_direction() -> Vector2:
@@ -132,11 +145,11 @@ func start_move(direction: Vector2) -> void:
 	target_position = position + direction * tile_size
 
 
-func get_enemy_in_front() -> Enemy:
+func get_enemy_in_front(direction: Vector2) -> Enemy:
 	#denna fungerar men tar inte i åtanke flera motståndare 
 	#som kan stå bakom varandra och speciella abilities
 	
-	var target_position = global_position + facing_direction * tile_size
+	var target_position = global_position + direction * tile_size
 	var enemies =  get_tree().get_nodes_in_group("enemies")
 	
 	for enemy in enemies:
@@ -146,25 +159,28 @@ func get_enemy_in_front() -> Enemy:
 	return null
 	
 
-func perform_basic_attack(amount:int)->void:
+func perform_basic_attack(target:Enemy)->void:
+	
 	#only attack during combat
 	if GameManager.current_mode == GameManager.GameMode.EXPLORATION:
 		return
+	
 	
 	#check available action points
 	if not turn_manager.can_perform_action(1):
 		return
 	
-	var target = get_enemy_in_front()
-	
-	if target == null:
-		print("no target found")
+	if not is_instance_valid(target):
 		return
+	
 		
 	#deal damage
-	target.take_damage(amount)
+	target.take_damage(basic_attack_damage)
 	# shake player
 	
 	# spend action point
 	turn_manager.spend_action_point(1)
 	
+	
+func take_damage(amount:int)->void:
+	stats.take_damage(amount)

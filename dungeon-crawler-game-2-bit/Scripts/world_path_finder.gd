@@ -6,6 +6,15 @@ class_name WorldPathFinder
 
 var astar_grid: AStarGrid2D = AStarGrid2D.new()
 
+"""
+I need to make it so that 
+the pathfinder takes other enemies 
+in consideration while making path
+
+
+"""
+
+
 func _ready() -> void:
 	create_pathfinding_grid()
 	

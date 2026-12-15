@@ -16,7 +16,7 @@ func take_damage(amount:int)->void:
 	
 	if current_health <= 0 or amount <= 0:
 		return
-	
+	print("enemy took damage")
 	current_health = max(0, current_health - amount)
 	
 	health_changed.emit(current_health)

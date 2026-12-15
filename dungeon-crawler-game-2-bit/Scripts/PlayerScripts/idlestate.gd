@@ -24,15 +24,25 @@ func physics_update(_delta: float) -> void:
 	
 	if direction == Vector2.ZERO:
 		return
+	#update facing direction
+	player.flip_direction(direction)
 	
 	
-	# Check whether the destination tile is available
-	#if player.can_move_in(direction):
+	#combat: check if enemy occupies destination
+	if GameManager.current_mode == GameManager.GameMode.COMBAT:
+		
+		var target = player.get_enemy_in_front(direction)
+		
+		if target != null:
+			player.perform_basic_attack(target)
+			return
+	
+	#if no enemy present, check if movement is possible
+	if player.can_move_in(direction):
 		# Start movement
-	player.start_move(direction)
-
+		player.start_move(direction)
 		# Change state
-	state_machine.transition_to("MovingState")
+		state_machine.transition_to("MovingState")
 
 
 func exit() -> void:
