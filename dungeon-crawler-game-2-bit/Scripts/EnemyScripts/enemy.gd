@@ -11,6 +11,7 @@ signal movement_finished
 @export var action_points: int = 1
 @export var enemy_attack_damage: int = 5
 
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var vision_ray: RayCast2D = $VisionRay
 @onready var state_machine :EnemyStateMachine = $EnemyStateMachine
 @onready var move_ray: RayCast2D = $MoveRay
@@ -136,7 +137,10 @@ func has_ground_tile(world_position:Vector2)->bool:
 
 func _on_died()->void:
 	print("enemy died")
-	queue_free()
+	animated_sprite.play("death_animation")
+	disable_mode = CollisionObject2D.DISABLE_MODE_REMOVE
+	
+	
 
 func take_damage(amount:int)->void:
 	stats.take_damage(amount)
@@ -160,3 +164,6 @@ func attack_player(target: Player)->void:
 	#play animation
 	return
 	
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	queue_free()

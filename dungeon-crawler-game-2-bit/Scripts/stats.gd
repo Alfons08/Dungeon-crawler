@@ -1,10 +1,9 @@
 extends Node
+class_name Stats
 
 
-
-
-signal player_health_changed(amount:int)
-signal player_died
+signal health_changed(amount:int)
+signal died
 
 @export var max_health: int = 20
 
@@ -20,8 +19,15 @@ func take_damage(amount:int)->void:
 	print("player took damage")
 	current_health = max(0, current_health - amount)
 	
-	player_health_changed.emit(current_health)
+	health_changed.emit(current_health)
 	
 	if current_health == 0:
-		player_died.emit()
+		died.emit()
 		
+func heal(amount:int)->void:
+	if current_health <= 0 or amount <= 0:
+		return
+	
+	current_health = min(current_health+amount, max_health)
+	health_changed.emit(current_health)
+	

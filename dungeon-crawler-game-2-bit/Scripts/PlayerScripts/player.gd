@@ -6,10 +6,10 @@ class_name Player
 @export var basic_attack_damage = 10
 
 
-@export var turn_manager: TurnManager 
+var turn_manager: TurnManager 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast: RayCast2D = $RayCast2D
-@onready var stats: Node = $Stats
+@onready var stats: Stats = $Stats
 
 
 var target_position: Vector2 = Vector2.ZERO
@@ -18,10 +18,15 @@ var queued_direction: Vector2 = Vector2.ZERO
 var facing_direction: Vector2 = Vector2.ZERO
 
 
-
+func setup(turn_manager_refrence: TurnManager)->void:
+	turn_manager = turn_manager_refrence
+	turn_manager.player_turn_started.connect(_on_player_turn_started)
+	turn_manager.player_turn_ended.connect(_on_player_turn_ended)
+	stats.died.connect(_player_died)
 
 func _ready() -> void:
 	add_to_group("player")
+	
 	#sätt spelaren på kanten av en ruta
 	var half_tile = Vector2(tile_size,tile_size)/2
 	#removes half a tile from the position
@@ -30,11 +35,9 @@ func _ready() -> void:
 	adjusted_position = adjusted_position.snapped(Vector2(tile_size,tile_size))
 	#move back to tile center
 	global_position = adjusted_position + half_tile
-	
 	target_position = position
-	turn_manager.player_turn_started.connect(_on_player_turn_started)
-	turn_manager.player_turn_ended.connect(_on_player_turn_ended)
-	stats.player_died.connect(_player_died)
+	
+	
 	
 	
 func _on_player_turn_started()->void:
@@ -115,16 +118,7 @@ func can_move_in(direction: Vector2) -> bool:
 		return false
 	else:
 		return true
-	"""
-	var motion = direction*tile_size
-	var collision = test_move(global_transform,motion)
 	
-	if collision:
-		print("movement blocked")
-		return false
-	"""
-	
-	return true
 
 
 
@@ -149,12 +143,12 @@ func get_enemy_in_front(direction: Vector2) -> Enemy:
 	#denna fungerar men tar inte i åtanke flera motståndare 
 	#som kan stå bakom varandra och speciella abilities
 	
-	var target_position = global_position + direction * tile_size
+	var target = global_position + direction * tile_size
 	var enemies =  get_tree().get_nodes_in_group("enemies")
 	
 	for enemy in enemies:
 		
-		if enemy.global_position.distance_to(target_position) <= 1.0:
+		if enemy.global_position.distance_to(target) <= 1.0:
 			return enemy
 	return null
 	

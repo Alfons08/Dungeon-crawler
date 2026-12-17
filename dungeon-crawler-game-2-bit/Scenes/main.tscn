@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://hc7p5a8wh8yx"]
 
+[ext_resource type="Script" uid="uid://bljxif7pjmika" path="res://Scripts/main.gd" id="1_21xkr"]
 [ext_resource type="PackedScene" uid="uid://cl1r3nko5kh4v" path="res://Scenes/Levels/level.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://cai37h30ylth4" path="res://Scenes/player.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://d3bi5r04epr0h" path="res://Scripts/turn_manager.gd" id="2_jjvhh"]
@@ -9,8 +10,11 @@
 [sub_resource type="Environment" id="Environment_kry3j"]
 tonemap_mode = 4
 tonemap_exposure = 2.46
+glow_enabled = true
+glow_intensity = 1.02
 
-[node name="Main" type="Node2D" unique_id=316402161]
+[node name="Main" type="Node" unique_id=879378869]
+script = ExtResource("1_21xkr")
 
 [node name="WorldHolder" type="Node2D" parent="." unique_id=1653833215]
 
@@ -30,9 +34,8 @@ turn_manager = NodePath("../TurnManager")
 
 [node name="CombatManager" type="Node" parent="GameThing" unique_id=902485327]
 
-[node name="Player" parent="." unique_id=710603248 node_paths=PackedStringArray("turn_manager") instance=ExtResource("2_8gbba")]
+[node name="Player" parent="." unique_id=710603248 instance=ExtResource("2_8gbba")]
 position = Vector2(18, 18)
-turn_manager = NodePath("../GameThing/TurnManager")
 
 [node name="HUD" parent="." unique_id=73459711 instance=ExtResource("5_kry3j")]
 

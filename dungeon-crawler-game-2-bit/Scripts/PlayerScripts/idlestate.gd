@@ -7,11 +7,14 @@ func enter() -> void:
 func physics_update(_delta: float) -> void:
 	var direction: Vector2
 	
-
+	
+	
 	if GameManager.current_mode == GameManager.GameMode.COMBAT:
 		#check if player can perform action
 		if not player.turn_manager.can_perform_action(1):
 				return
+		#check if turn is passed
+		
 		#check if ability or attack is used
 		
 		# Get player movement input
